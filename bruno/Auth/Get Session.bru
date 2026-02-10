@@ -1,0 +1,29 @@
+meta {
+  name: Get Session
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{apiUrl}}/auth/session
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+docs {
+  # Get Current Session
+  
+  Retrieve information about the current authenticated session.
+  
+  **Authentication:** Required (Bearer token)
+  
+  **Responses:**
+  - `200`: Current session information
+  - `401`: Not authenticated or invalid token
+  
+  **Note:** Make sure to sign in first to get a valid auth token.
+}

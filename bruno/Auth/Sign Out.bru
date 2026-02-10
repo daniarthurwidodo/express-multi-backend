@@ -1,0 +1,36 @@
+meta {
+  name: Sign Out
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{apiUrl}}/auth/sign-out
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+script:post-response {
+  // Clear the auth token on successful sign out
+  if (res.status === 200) {
+    bru.setEnvVar("authToken", "");
+  }
+}
+
+docs {
+  # Sign Out
+  
+  Sign out the current authenticated user and invalidate the session.
+  
+  **Authentication:** Required (Bearer token)
+  
+  **Responses:**
+  - `200`: Successfully signed out
+  - `401`: Not authenticated
+  
+  **Note:** The auth token is automatically cleared from the environment on successful sign out.
+}

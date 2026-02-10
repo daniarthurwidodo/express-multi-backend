@@ -1,0 +1,34 @@
+meta {
+  name: Sign Up
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{apiUrl}}/auth/sign-up/email
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "newuser@example.com",
+    "password": "SecurePassword123!",
+    "name": "John Doe"
+  }
+}
+
+docs {
+  # Sign Up with Email
+  
+  Create a new user account using email and password.
+  
+  **Request Body:**
+  - `email` (required): User's email address
+  - `password` (required): User's password (should be strong)
+  - `name` (required): User's full name
+  
+  **Responses:**
+  - `201`: User created successfully
+  - `400`: Invalid input or user already exists
+}

@@ -1,0 +1,33 @@
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+docs {
+  # Express Multi-Backend API
+  
+  A modern Express.js API with authentication powered by Better Auth and PostgreSQL database.
+  
+  ## Features
+  
+  - Email/Password authentication
+  - Session management
+  - Health monitoring
+  - PostgreSQL database with Drizzle ORM
+  
+  ## Base URL
+  
+  Local: `http://localhost:3000`
+  
+  ## Authentication
+  
+  This API uses Bearer token authentication. After signing in, the token is automatically saved and included in subsequent requests.
+  
+  ## Getting Started
+  
+  1. Start with the **Health Check** to verify the API is running
+  2. Use **Sign Up** to create a new account
+  3. Use **Sign In** to authenticate (token is auto-saved)
+  4. Access protected endpoints like **Get Session**
+  5. Use **Sign Out** when done
+}

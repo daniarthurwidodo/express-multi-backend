@@ -1,0 +1,42 @@
+meta {
+  name: Sign In
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{apiUrl}}/auth/sign-in/email
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "user@example.com",
+    "password": "SecurePassword123!"
+  }
+}
+
+script:post-response {
+  // Save the session token if present
+  const token = res.body?.token;
+  if (token) {
+    bru.setEnvVar("authToken", token);
+  }
+}
+
+docs {
+  # Sign In with Email
+  
+  Authenticate a user with email and password.
+  
+  **Request Body:**
+  - `email` (required): User's email address
+  - `password` (required): User's password
+  
+  **Responses:**
+  - `200`: Successfully authenticated (returns session token)
+  - `401`: Invalid credentials
+  
+  **Note:** The session token is automatically saved to the environment variable `authToken` for use in subsequent requests.
+}

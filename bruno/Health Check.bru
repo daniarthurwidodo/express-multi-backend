@@ -1,0 +1,22 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+docs {
+  # Health Check
+  
+  Check the health status of the API and its services (database).
+  
+  Returns:
+  - `status`: Overall health status (ok/degraded)
+  - `timestamp`: Current server time
+  - `services`: Health status of individual services
+}
